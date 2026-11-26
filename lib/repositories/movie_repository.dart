@@ -45,6 +45,10 @@ class MovieRepository {
     for (final movie in getMovies()) {
       if (movie.id == id) {
         return movie;
+      }
+    }
+    return null;
+  }
 
   Future<List<Movie>> loadMoviesFromAsset({
     String assetPath = 'assets/data/movies.json',
@@ -62,9 +66,5 @@ class MovieRepository {
 
     _cachedMovies = loadedMovies;
     return loadedMovies;
-  }
-      }
-    }
-    return null;
   }
 }
